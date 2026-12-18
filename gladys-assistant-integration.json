@@ -3,177 +3,285 @@
   "type": "device",
   "name": "SRP Energy",
   "description": {
-    "en": "SRP account (Salt River Project, Arizona): hourly electricity usage",
-    "fr": "Intégration SRP Energy pour Gladys Assistant.",
-    "de": "SRP Energy-Integration für Gladys Assistant.",
-    "es": "Integración de SRP Energy para Gladys Assistant."
+    "en": "Hourly electricity usage of your SRP account (Salt River Project, Arizona)",
+    "fr": "Consommation électrique horaire de votre compte SRP (Salt River Project, Arizona)",
+    "de": "Stündlicher Stromverbrauch Ihres SRP-Kontos (Salt River Project, Arizona)",
+    "es": "Consumo eléctrico por hora de su cuenta SRP (Salt River Project, Arizona)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-srp-energy:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-srp-energy/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "SRP account",
+        "fr": "Compte SRP",
+        "de": "SRP-Konto",
+        "es": "Cuenta SRP"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the account number printed on your SRP bill and your myaccount.srpnet.com login. Data comes from SRP and arrives with a delay.",
+        "fr": "Utilisez le numéro de compte de votre facture SRP et vos identifiants myaccount.srpnet.com. Les données viennent de SRP, avec un délai.",
+        "de": "Verwenden Sie die Kontonummer Ihrer SRP-Rechnung und Ihre Zugangsdaten von myaccount.srpnet.com. Die Daten stammen von SRP und kommen verzögert an.",
+        "es": "Use el número de cuenta de su factura SRP y su acceso a myaccount.srpnet.com. Los datos vienen de SRP, con retraso."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://myaccount.srpnet.com",
+          "label": {
+            "en": "SRP My Account",
+            "fr": "SRP My Account",
+            "de": "SRP My Account",
+            "es": "SRP My Account"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "account_id",
+      "type": "string",
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kontonummer",
+        "es": "Número de cuenta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "SRP bill account number.",
+        "fr": "Numéro de compte de la facture SRP.",
+        "de": "Kontonummer der SRP-Rechnung.",
+        "es": "Número de cuenta de la factura SRP."
+      },
+      "placeholder": {
+        "en": "e.g. 123456789",
+        "fr": "ex. 123456789",
+        "de": "z. B. 123456789",
+        "es": "p. ej. 123456789"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Your SRP My Account username.",
+        "fr": "Votre identifiant SRP My Account.",
+        "de": "Ihr Benutzername bei SRP My Account.",
+        "es": "Su usuario de SRP My Account."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Your SRP My Account password.",
+        "fr": "Votre mot de passe SRP My Account.",
+        "de": "Ihr Passwort bei SRP My Account.",
+        "es": "Su contraseña de SRP My Account."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often SRP is read, in seconds (hourly is enough).",
+        "fr": "Fréquence de lecture de SRP, en secondes (toutes les heures suffit).",
+        "de": "Wie oft SRP gelesen wird, in Sekunden (stündlich genügt).",
+        "es": "Frecuencia de lectura de SRP, en segundos (cada hora basta)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 300,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the SRP connection",
+        "fr": "Tester la connexion SRP",
+        "de": "SRP-Verbindung testen",
+        "es": "Probar la conexión SRP"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "usage_updated",
+      "label": {
+        "en": "New usage data",
+        "fr": "Nouvelles données de consommation",
+        "de": "Neue Verbrauchsdaten",
+        "es": "Nuevos datos de consumo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "SRP published a new hour of electricity usage.",
+        "fr": "SRP a publié une nouvelle heure de consommation.",
+        "de": "SRP hat eine neue Stunde Stromverbrauch veröffentlicht.",
+        "es": "SRP publicó una nueva hora de consumo eléctrico."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "kwh",
+          "type": "number",
+          "label": {
+            "en": "Last hour (kWh)",
+            "fr": "Dernière heure (kWh)",
+            "de": "Letzte Stunde (kWh)",
+            "es": "Última hora (kWh)"
+          }
+        },
+        {
+          "key": "day_kwh",
+          "type": "number",
+          "label": {
+            "en": "Day total (kWh)",
+            "fr": "Total du jour (kWh)",
+            "de": "Tagessumme (kWh)",
+            "es": "Total del día (kWh)"
+          }
+        },
+        {
+          "key": "cost",
+          "type": "number",
+          "label": {
+            "en": "Day cost ($)",
+            "fr": "Coût du jour ($)",
+            "de": "Tageskosten ($)",
+            "es": "Costo del día ($)"
+          }
+        },
+        {
+          "key": "date",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Date",
+            "fr": "Date",
+            "de": "Datum",
+            "es": "Fecha"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_usage",
+      "label": {
+        "en": "Refresh SRP usage",
+        "fr": "Actualiser la consommation SRP",
+        "de": "SRP-Verbrauch aktualisieren",
+        "es": "Actualizar el consumo SRP"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read SRP now and return the latest usage figures.",
+        "fr": "Lit SRP maintenant et renvoie les dernières valeurs de consommation.",
+        "de": "Liest SRP jetzt und liefert die neuesten Verbrauchswerte.",
+        "es": "Lee SRP ahora y devuelve los últimos valores de consumo."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Data found",
+            "fr": "Données trouvées",
+            "de": "Daten gefunden",
+            "es": "Datos encontrados"
+          }
+        },
+        {
+          "key": "last_hour_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last hour (kWh)",
+            "fr": "Dernière heure (kWh)",
+            "de": "Letzte Stunde (kWh)",
+            "es": "Última hora (kWh)"
+          }
+        },
+        {
+          "key": "day_kwh",
+          "type": "number",
+          "label": {
+            "en": "Day total (kWh)",
+            "fr": "Total du jour (kWh)",
+            "de": "Tagessumme (kWh)",
+            "es": "Total del día (kWh)"
+          }
+        },
+        {
+          "key": "day_cost",
+          "type": "number",
+          "label": {
+            "en": "Day cost ($)",
+            "fr": "Coût du jour ($)",
+            "de": "Tageskosten ($)",
+            "es": "Costo del día ($)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "usage_status",
+      "label": {
+        "en": "SRP usage",
+        "fr": "Consommation SRP",
+        "de": "SRP-Verbrauch",
+        "es": "Consumo SRP"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Latest hourly and daily electricity usage and cost.",
+        "fr": "Dernière consommation horaire et journalière, et son coût.",
+        "de": "Neuester Stunden- und Tagesverbrauch samt Kosten.",
+        "es": "Último consumo por hora y por día, y su costo."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["US"]
 }

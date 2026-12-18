@@ -1,21 +1,25 @@
 # SRP Energy
 
-Intégration SRP Energy pour Gladys Assistant.
+Consommation électrique horaire de votre compte SRP (Salt River Project, Arizona).
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
+1. Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes.
 2. Cherchez **SRP Energy** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Saisissez votre **numéro de compte** SRP, votre **identifiant et mot de passe My Account** (myaccount.srpnet.com), puis utilisez **Tester la connexion SRP**. L'intervalle de rafraîchissement est d'une heure par défaut : SRP publie ses données avec un délai, souvent un jour. L'intégration s'adresse aux clients SRP aux États-Unis, via le cloud SRP.
 
-## Utilisation
+## Scènes et tableaux de bord
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+L'appareil **Compte SRP** affiche la consommation de la dernière heure (kWh), la consommation journalière (kWh) et le coût journalier ($) du dernier jour publié par SRP.
+
+- **Déclencheur** _Nouvelles données de consommation_ : émis quand SRP publie une nouvelle heure (variables : kWh, total du jour, coût, date).
+- **Action** _Actualiser la consommation SRP_ : lit SRP maintenant et renvoie les valeurs aux actions suivantes.
+- **Widget** _Consommation SRP_ : les trois valeurs, la date des dernières données et un bouton d'actualisation.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-srp-energy/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez un ticket sur le [dépôt GitHub](https://github.com/gboulvin/gladys-srp-energy/issues).
