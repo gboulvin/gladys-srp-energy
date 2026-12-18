@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3a6e"/>
+  <rect y="400" width="800" height="134" fill="#f5a300"/>
+  <circle cx="400" cy="400" r="110" fill="#ffd34d"/>
+  <path d="M430 120 L330 270 H395 L370 380 L480 220 H412 Z" fill="#ffffff"/>
+  <g fill="#ffffff" opacity="0.9">
+    <rect x="90" y="330" width="26" height="70"/><rect x="130" y="290" width="26" height="110"/>
+    <rect x="170" y="310" width="26" height="90"/><rect x="610" y="300" width="26" height="100"/>
+    <rect x="650" y="260" width="26" height="140"/><rect x="690" y="320" width="26" height="80"/>
+  </g>
+  <text x="400" y="470" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#0b3a6e" text-anchor="middle">SRP Energy</text>
+  <text x="400" y="80" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffd34d" text-anchor="middle">Hourly electricity usage</text>
+</svg>

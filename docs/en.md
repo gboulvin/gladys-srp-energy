@@ -1,20 +1,24 @@
 # SRP Energy
 
-SRP account (Salt River Project, Arizona): hourly electricity usage
+Hourly electricity usage of your SRP account (Salt River Project, Arizona).
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **SRP Energy** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Enter your SRP **account number**, your **My Account username and password** (myaccount.srpnet.com), then use **Test the SRP connection**. The refresh interval defaults to one hour: SRP publishes its data with a delay, usually a day. The integration is for SRP customers in the United States, through the SRP cloud.
 
-## Usage
+## Scenes and dashboards
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **SRP account** device shows the last hour usage (kWh), the daily usage (kWh) and the daily cost ($) of the latest day SRP published.
+
+- **Trigger** _New usage data_: fires when SRP publishes a new hour (variables: kWh, day total, cost, date).
+- **Action** _Refresh SRP usage_: reads SRP now and returns the figures to the following actions.
+- **Widget** _SRP usage_: the three values, the date of the latest data and a refresh button.
 
 ## Help
 
