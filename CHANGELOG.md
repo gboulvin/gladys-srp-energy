@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - SRP Energy integration: hourly electricity usage of an SRP account (kWh and cost sensors), `usage_updated` scene trigger, `refresh_usage` scene action, `usage_status` dashboard widget and a connection test button.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-srp-energy/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-srp-energy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-srp-energy/releases/tag/v1.1.0
