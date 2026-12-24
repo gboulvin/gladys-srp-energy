@@ -1,6 +1,6 @@
 {
   "name": "gladys-srp-energy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "SRP Energy integration for Gladys Assistant (hourly electricity usage).",
   "type": "module",
